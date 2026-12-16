@@ -9,7 +9,7 @@ export class PostRepository {
 			.order('published_at', { ascending: false, nullsFirst: false });
 
 		if (!includeUnpublished) {
-			query = query.eq('is_published', true);
+			query = query.eq('is_published', true).lte('published_at', new Date().toISOString());
 		}
 
 		const { data, error } = await query;
