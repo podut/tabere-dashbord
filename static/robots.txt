@@ -1,3 +1,5 @@
-# allow crawling everything by default
+# Panoul admin si API-urile nu trebuie indexate (vezi X-Robots-Tag: noindex, nofollow).
+# Permitem explicit /api/public/ ca Googlebot sa poata randa datele dinamice pe taberehtcmx.ro.
 User-agent: *
-Disallow:
+Allow: /api/public/
+Disallow: /api/admin/

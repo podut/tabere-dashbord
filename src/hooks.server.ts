@@ -6,7 +6,8 @@ const SECURITY_HEADERS: Record<string, string> = {
 	'X-Content-Type-Options': 'nosniff',
 	'Referrer-Policy': 'strict-origin-when-cross-origin',
 	'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
-	'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+	'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+	'X-Robots-Tag': 'noindex, nofollow'
 };
 
 function applySecurityHeaders(response: Response): Response {
