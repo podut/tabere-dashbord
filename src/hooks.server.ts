@@ -1,3 +1,4 @@
+import { dev } from '$app/environment';
 import type { Handle } from '@sveltejs/kit';
 const SECURITY_HEADERS: Record<string, string> = {
 	'Strict-Transport-Security': 'max-age=31536000',
@@ -23,8 +24,8 @@ const ALLOWED_ORIGINS = new Set([
 function isAllowedOrigin(origin: string | null): boolean {
 	if (!origin) return false;
 	if (ALLOWED_ORIGINS.has(origin)) return true;
-	// Dev local: orice origin pe localhost / IP LAN, orice port.
-	return /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+):\d+$/.test(origin);
+	// Doar in dev local: origin pe localhost / IP LAN, orice port.
+	return dev && /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+):\d+$/.test(origin);
 }
 
 export const handle: Handle = async ({ event, resolve }) => {

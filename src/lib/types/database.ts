@@ -841,6 +841,18 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      create_public_booking: {
+        Args: {
+          p_nume_client: string
+          p_event_id?: string | null
+          p_activity_title?: string | null
+          p_email?: string | null
+          p_telefon?: string | null
+          p_mesaj?: string | null
+          p_selected_position?: string | null
+        }
+        Returns: Json
+      }
       dashboard_stats: { Args: never; Returns: Json }
       enroll_in_event: {
         Args: {

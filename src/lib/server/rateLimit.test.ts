@@ -1,8 +1,12 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { isRateLimited } from './rateLimit';
+import { isRateLimited, getRateLimitBucketCount, resetRateLimitBuckets } from './rateLimit';
 
 describe('isRateLimited', () => {
-	beforeEach(() => vi.useFakeTimers());
+	beforeEach(() => {
+		vi.useFakeTimers();
+		vi.setSystemTime(new Date('2026-12-18T12:00:00Z'));
+		resetRateLimitBuckets();
+	});
 	afterEach(() => vi.useRealTimers());
 
 	it('allows up to the limit then blocks', () => {
@@ -23,5 +27,14 @@ describe('isRateLimited', () => {
 		isRateLimited('a', 1, 1000);
 		expect(isRateLimited('a', 1, 1000)).toBe(true);
 		expect(isRateLimited('b', 1, 1000)).toBe(false);
+	});
+
+	it('prunes expired buckets periodically to prevent unbounded growth', () => {
+		for (let i = 0; i < 50; i++) isRateLimited(`old-${i}`, 5, 1000);
+		expect(getRateLimitBucketCount()).toBe(50);
+
+		vi.advanceTimersByTime(61_000);
+		isRateLimited('fresh', 5, 1000);
+		expect(getRateLimitBucketCount()).toBe(1);
 	});
 });
