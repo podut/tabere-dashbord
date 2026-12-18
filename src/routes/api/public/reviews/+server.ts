@@ -9,7 +9,7 @@ import type { RequestHandler } from './$types';
 export const GET: RequestHandler = async () => {
 	const { data, error } = await supabase
 		.from('reviews' as any)
-		.select('*')
+		.select('id, author_name, author_role, source, source_url, rating, comment, avatar_url, created_at')
 		.eq('is_visible', true)
 		.order('created_at', { ascending: false });
 

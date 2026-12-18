@@ -65,7 +65,9 @@ export async function createPublicBooking(input: PublicBookingInput) {
 		}
 	}
 
-	const { data, error } = await supabase
+	// Insert server-side cu service_role: clientul anon + RETURNING (.select) e respins de RLS
+	// (policy SELECT cere admin/proprietar, randul nou are user_id null) => 500 la inscriere.
+	const { data, error } = await getSupabaseAdmin()
 		.from('bookings')
 		.insert([
 			{

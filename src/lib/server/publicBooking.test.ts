@@ -27,7 +27,16 @@ vi.mock('$lib/supabase', () => ({
 vi.mock('$lib/server/supabase.server', () => ({
 	getSupabaseAdmin: () => ({
 		from: () => {
-			const q: any = { select: () => q, eq: () => q, in: async () => state.count };
+			const q: any = {
+				select: () => q,
+				eq: () => q,
+				in: async () => state.count,
+				// Insertul public ruleaza server-side cu service_role (RLS respinge RETURNING pe anon)
+				insert: (rows: unknown) => {
+					state.inserted = rows;
+					return { select: () => ({ single: async () => state.insert }) };
+				}
+			};
 			return q;
 		}
 	})

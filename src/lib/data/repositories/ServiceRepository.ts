@@ -15,7 +15,8 @@ export class ServiceRepository {
 	static async getPublicList() {
 		const { data, error } = await supabase
 			.from('services')
-			.select('*')
+			// Coloane explicite: fara campuri interne (user_id)
+			.select('id, title, short_desc, description, full_desc, tag, price, price_label, duration, age_target, capacity, category, image_url, gallery, includes, positions, active, order, created_at')
 			.eq('active', true)
 			.order('order', { ascending: true });
 

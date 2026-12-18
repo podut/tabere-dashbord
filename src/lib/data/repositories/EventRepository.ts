@@ -30,7 +30,8 @@ export class EventRepository {
 	static async getPublicUpcoming() {
 		const { data, error } = await supabase
 			.from('events')
-			.select('*')
+			// Coloane explicite: fara campuri interne (user_id, event_code, origin_booking_id)
+			.select('id, title, type, description, date, end_date, start_time, duration, capacity, price, currency, max_participants, image_url, gallery, location, status, positions, created_at')
 			.eq('active', true)
 			.eq('is_public', true)
 			.order('date', { ascending: true });
