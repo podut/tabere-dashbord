@@ -1,4 +1,19 @@
 import type { Handle } from '@sveltejs/kit';
+const SECURITY_HEADERS: Record<string, string> = {
+	'Strict-Transport-Security': 'max-age=31536000',
+	'X-Frame-Options': 'DENY',
+	'X-Content-Type-Options': 'nosniff',
+	'Referrer-Policy': 'strict-origin-when-cross-origin',
+	'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+	'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+};
+
+function applySecurityHeaders(response: Response): Response {
+	for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+		response.headers.set(name, value);
+	}
+	return response;
+}
 
 const ALLOWED_ORIGINS = new Set([
 	'https://taberehtcmx.ro',
@@ -14,7 +29,7 @@ function isAllowedOrigin(origin: string | null): boolean {
 
 export const handle: Handle = async ({ event, resolve }) => {
 	if (!event.url.pathname.startsWith('/api/public/')) {
-		return resolve(event);
+		return applySecurityHeaders(await resolve(event));
 	}
 
 	const origin = event.request.headers.get('origin');
@@ -24,6 +39,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		return new Response(null, {
 			status: 204,
 			headers: {
+				...SECURITY_HEADERS,
 				'Access-Control-Allow-Origin': allowOrigin,
 				'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
 				'Access-Control-Allow-Headers': 'Content-Type',
@@ -38,5 +54,5 @@ export const handle: Handle = async ({ event, resolve }) => {
 		response.headers.set('Access-Control-Allow-Origin', allowOrigin);
 		response.headers.append('Vary', 'Origin');
 	}
-	return response;
+	return applySecurityHeaders(response);
 };
