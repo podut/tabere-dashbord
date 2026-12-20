@@ -1,9 +1,9 @@
-/* HTCMX Airsoft Admin — Mobile Optimization (Focus: Samsung Z Fold 4) */
+/* HTCMX Airsoft Admin — Mobile & Tablet Optimization (Squared Tactical Rail) */
 
 /* Mobile nav ascuns implicit, vizibil doar pe mobile via media query */
 .mobile-nav { display: none; }
 
-/* 1. Reset & Global Base */
+/* 1. Telefoane & Fold Cover (<= 600px) */
 @media (max-width: 600px) {
     :root {
         --sidebar-width: 0px;
@@ -14,87 +14,101 @@
     }
 
     .layout-continut {
-        padding: 0 1.2rem 8rem !important; /* Spatiu pentru bottom nav */
+        padding: 0 0 7.6rem !important; /* Spatiu pentru bottom nav */
         flex-direction: column;
     }
 
+    .rail-slot,
     .sidebar {
         display: none !important;
     }
 
-    /* Transformare Sidebar in Bottom Nav */
+    /* Bottom Nav tactic cu colturi patratice si indicator superior */
     .mobile-nav {
         display: flex !important;
         position: fixed;
         bottom: 0;
         left: 0;
         right: 0;
-        background: var(--bg-card);
+        background: rgba(13, 33, 13, 0.96);
+        backdrop-filter: blur(10px);
         border-top: 1px solid var(--border-strong);
-        padding: 1.2rem 0.4rem;
-        padding-bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+        padding: 0.6rem 0.4rem;
+        padding-bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
         z-index: 1000;
         justify-content: space-around;
-        box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+        box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
     }
 
     .mobile-nav button {
+        position: relative;
         background: none;
         border: none;
         color: var(--text-grey);
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.6rem;
-        font-size: 1.1rem;
-        font-weight: 800;
+        justify-content: center;
+        gap: 0.35rem;
+        padding: 0.55rem 0.2rem;
+        border-radius: var(--radius-xs);
+        font-size: 1.05rem;
+        font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.7px;
         flex: 1;
-        transition: all 0.2s;
+        cursor: pointer;
+        transition: color var(--t-fast) ease, background-color var(--t-fast) ease;
     }
 
-    .mobile-nav button span {
-        font-size: 2.4rem;
-        line-height: 1;
-    }
-
-    .mobile-nav button small {
-        font-size: 0.95rem;
-        opacity: 0.8;
+    .mobile-nav button::before {
+        content: '';
+        position: absolute;
+        top: -0.6rem;
+        left: 20%;
+        right: 20%;
+        height: 2px;
+        background: var(--primary);
+        transform: scaleX(0);
+        transition: transform var(--t-base) var(--ease-tactical);
     }
 
     .mobile-nav button.activ {
         color: var(--primary);
-        transform: translateY(-2px);
+        background: var(--primary-tint);
     }
-    
-    .mobile-nav button.activ span {
-        filter: drop-shadow(0 0 8px rgba(197, 160, 48, 0.4));
+
+    .mobile-nav button.activ::before {
+        transform: scaleX(1);
+    }
+
+    .mobile-nav button small {
+        font-size: 0.95rem;
+        line-height: 1;
     }
 
     /* Stats Grid Collapse */
     .stats-grid {
         grid-template-columns: repeat(2, 1fr) !important;
-        gap: 1.2rem !important;
+        gap: 1rem !important;
     }
 
     .stat-card {
-        padding: 1.4rem !important;
+        padding: 1.2rem !important;
     }
 
     .valoare {
         font-size: 2rem !important;
     }
 
-    /* Table to Cards */
+    /* Table to Squared Cards */
     .table-scroll table thead {
         display: none;
     }
 
-    .table-scroll table, 
-    .table-scroll tbody, 
-    .table-scroll tr, 
+    .table-scroll table,
+    .table-scroll tbody,
+    .table-scroll tr,
     .table-scroll td {
         display: block;
         width: 100%;
@@ -103,13 +117,13 @@
     .table-scroll tr {
         background: var(--bg-card);
         border: 1px solid var(--border);
-        border-radius: 12px;
-        margin-bottom: 1.6rem;
+        border-radius: var(--radius-md);
+        margin-bottom: 1.2rem;
         padding: 1.2rem;
     }
 
     .table-scroll td {
-        padding: 0.6rem 0;
+        padding: 0.5rem 0;
         border: none !important;
     }
 
@@ -132,66 +146,96 @@
         gap: 1.2rem !important;
     }
 
-    /* Mobile Drawer */
+    /* Mobile Drawer (patratic, cu grupuri dropdown) */
     .mobile-drawer-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(0,0,0,0.8);
-        backdrop-filter: blur(8px);
+        background: rgba(4, 12, 4, 0.82);
+        backdrop-filter: blur(6px);
         z-index: 2000;
         display: flex;
         justify-content: flex-end;
-        animation: fadeIn 0.2s ease-out;
+        animation: fadeIn 180ms ease-out;
     }
 
     .mobile-drawer {
-        background: var(--bg-card);
-        width: 85%;
+        background: var(--bg-surface);
+        border-left: 1px solid var(--border-strong);
+        width: 86%;
+        max-width: 34rem;
         height: 100%;
-        box-shadow: -10px 0 40px rgba(0,0,0,0.5);
+        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.6);
         display: flex;
         flex-direction: column;
-        padding: 2.4rem;
-        animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        padding: 2rem 1.6rem;
+        overflow-y: auto;
+        animation: slideIn 240ms var(--ease-tactical);
     }
 
     .drawer-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 3.2rem;
+        margin-bottom: 1.8rem;
         border-bottom: 1px solid var(--border);
-        padding-bottom: 1.6rem;
+        padding-bottom: 1.2rem;
     }
 
     .drawer-header h2 {
         color: var(--primary);
-        font-size: 2rem;
+        font-size: 1.8rem;
         margin: 0;
-        font-weight: 900;
+        font-weight: 700;
+        letter-spacing: 1.4px;
         text-transform: uppercase;
     }
 
     .drawer-nav {
         display: flex;
         flex-direction: column;
-        gap: 1rem;
+        gap: 0.9rem;
+    }
+
+    .drawer-group {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: rgba(0, 0, 0, 0.22);
+        overflow: hidden;
+    }
+
+    .drawer-group summary {
+        padding: 1rem 1.2rem;
+        font-family: var(--font-heading);
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--primary);
+        cursor: pointer;
+    }
+
+    .drawer-group-items {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        padding: 0 0.8rem 0.8rem;
     }
 
     .drawer-nav button {
         display: flex;
         align-items: center;
-        gap: 1.6rem;
-        padding: 1.6rem;
-        border-radius: 12px;
+        justify-content: space-between;
+        gap: 1.2rem;
+        padding: 1.15rem 1.2rem;
+        border-radius: var(--radius-sm);
         background: var(--bg-dark);
         border: 1px solid var(--border);
         color: var(--text);
-        font-size: 1.6rem;
-        font-weight: 700;
+        font-size: 1.4rem;
+        font-weight: 600;
         text-align: left;
         cursor: pointer;
-        transition: all 0.2s;
+        transition: all var(--t-fast) ease;
     }
 
     .drawer-nav button.activ {
@@ -211,46 +255,24 @@
     }
 }
 
-/* 2. Z Fold 4 Folded (Cover Screen) Specifics */
+/* 2. Z Fold 4 Folded (Cover Screen <= 400px) */
 @media (max-width: 400px) {
     .stats-grid {
         grid-template-columns: 1fr !important;
     }
-    
+
     .titlu-pagina h1 {
-        font-size: 2.2rem !important;
+        font-size: 2rem !important;
     }
 }
 
-/* 3. Z Fold 4 Unfolded / Tablete înguste (601-900px) */
+/* 3. Z Fold 4 Unfolded / Tablete inguste (601px - 900px) */
 @media (min-width: 601px) and (max-width: 900px) {
-    .layout-continut {
-        gap: 1.6rem !important;
+    .rail-slot {
+        width: var(--rail-collapsed) !important;
     }
 
-    .sidebar {
-        width: 6.4rem !important;
-        padding: 0.8rem !important;
-        flex-shrink: 0 !important;
-    }
-
-    .sidebar .nav-label {
-        display: none;
-    }
-
-    .sidebar .nav-icon {
-        font-size: 2rem;
-        line-height: 1;
-    }
-
-    .sidebar button {
-        justify-content: center;
-        padding: 1.2rem !important;
-        gap: 0 !important;
-        border-radius: 10px !important;
-    }
-
-    .sidebar button.activ .nav-icon {
-        filter: drop-shadow(0 0 6px rgba(197, 160, 48, 0.5));
+    .zona-lucru {
+        padding: 1.6rem 1.8rem 2.8rem;
     }
 }

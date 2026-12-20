@@ -1,22 +1,44 @@
-/* HTCMX Airsoft Admin — Military Theme (aligned with Android client) */
+/* HTCMX Airsoft Admin — Tactical Rail Squared Design System
+   Aceeasi paleta HTCMX (#0A1A0A / #0F2B0F / #C5A030 / #51CF66),
+   colturi patratice (2px–4px), suprafete aerisite, dropdownuri curate si motion discret. */
 :root {
     --primary:        #C5A030;
     --primary-shade:  #A88A28;
     --primary-light:  #D4B44A;
     --primary-tint:   rgba(197, 160, 48, 0.08);
-    --primary-tint2:  rgba(197, 160, 48, 0.14);
+    --primary-tint2:  rgba(197, 160, 48, 0.15);
     --bg-dark:        #0A1A0A;
+    --bg-surface:     #0D210D;
     --bg-card:        #0F2B0F;
-    --bg-hover:       rgba(197, 160, 48, 0.05);
+    --bg-elevated:    #143314;
+    --bg-hover:       rgba(197, 160, 48, 0.06);
     --text:           #F0EDE6;
-    --text-grey:      rgba(240, 237, 230, 0.6);
-    --border:         rgba(197, 160, 48, 0.15);
-    --border-strong:  rgba(197, 160, 48, 0.32);
+    --text-grey:      rgba(240, 237, 230, 0.62);
+    --text-muted:     rgba(240, 237, 230, 0.42);
+    --border:         rgba(197, 160, 48, 0.16);
+    --border-strong:  rgba(197, 160, 48, 0.36);
     --danger:         #e03131;
     --danger-tint:    rgba(224, 49, 49, 0.12);
     --success:        #51cf66;
     --success-tint:   rgba(81, 207, 102, 0.12);
     --accent-blue:    #6fa9c4;
+
+    /* Geometrie patrata tactica */
+    --radius-xs:      2px;
+    --radius-sm:      3px;
+    --radius-md:      4px;
+    --radius-lg:      4px;
+
+    /* Motion */
+    --ease-tactical:  cubic-bezier(0.22, 1, 0.36, 1);
+    --t-fast:         140ms;
+    --t-base:         200ms;
+
+    /* Dimensiuni shell */
+    --header-h:       5.6rem;
+    --rail-collapsed: 6.4rem;
+    --rail-expanded:  24.4rem;
+
     /* Tipografia site-ului public (taberehtcmx.ro) */
     --font-heading:   'Oswald', 'Arial Narrow', sans-serif;
     --font-body:      'Roboto', system-ui, sans-serif;
@@ -26,10 +48,34 @@
 html { font-size: 62.5%; }
 body {
     font-family: var(--font-body);
-    line-height: 1.6;
+    line-height: 1.55;
     color: var(--text);
     background-color: var(--bg-dark);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   KEYFRAMES & MOTION
+   ============================================================ */
+@keyframes viewEnter {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dropdownReveal {
+    from { opacity: 0; transform: translateY(-5px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: translateY(8px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes livePulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(81, 207, 102, 0.55); }
+    50%      { opacity: 0.8; box-shadow: 0 0 0 4px rgba(81, 207, 102, 0); }
 }
 
 /* ============================================================
@@ -40,226 +86,655 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #0A1A0A 0%, #0F2B0F 60%, #0d2010 100%);
+    background:
+        radial-gradient(circle at 20% 20%, rgba(197, 160, 48, 0.06), transparent 45%),
+        linear-gradient(145deg, #0A1A0A 0%, #0D220D 55%, #0A1A0A 100%);
     padding: 2rem;
 }
 
-/* HEADER */
+/* ============================================================
+   HEADER & NAV BASE (completate de shell-ul Tactical Rail)
+   ============================================================ */
 .admin-header {
-    background-color: var(--bg-card);
-    padding: 1.2rem 2.4rem;
+    background-color: rgba(13, 33, 13, 0.94);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
-    position: sticky; top: 0; z-index: 100;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    min-height: var(--header-h);
 }
-.header-continut { display: flex; justify-content: space-between; align-items: center; max-width: 120rem; margin: 0 auto; }
-.brand-side { display: flex; align-items: center; gap: 0.8rem; }
-.logo-text { font-size: 1.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
-.badge-admin { font-size: 0.9rem; background-color: var(--primary); color: var(--bg-dark); padding: 0.2rem 0.7rem; border-radius: 4px; font-weight: 700; }
-.user-side { display: flex; align-items: center; gap: 1.2rem; }
+.header-continut {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 0 2rem;
+    min-height: var(--header-h);
+    width: 100%;
+}
+.brand-side { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+.logo-text {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+.badge-admin {
+    font-size: 1rem;
+    background-color: var(--primary);
+    color: var(--bg-dark);
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-xs);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.user-side { display: flex; align-items: center; gap: 1rem; }
 .user-email { font-size: 1.3rem; color: var(--text-grey); }
 
-/* LAYOUT */
-.layout-continut { display: grid; grid-template-columns: 24rem 1fr; min-height: calc(100vh - 6rem); }
-.sidebar { background-color: var(--bg-card); border-right: 1px solid var(--border); padding: 2rem 0; }
-.sidebar nav { display: flex; flex-direction: column; }
-.sidebar button {
-    background: none; border: none; padding: 1.4rem 2.4rem;
-    font-size: 1.5rem; font-family: inherit; color: var(--text-grey);
-    text-align: left; cursor: pointer; transition: all 0.2s;
-    border-left: 4px solid transparent;
+/* ============================================================
+   ZONA LUCRU
+   ============================================================ */
+.zona-lucru {
+    flex: 1;
+    min-width: 0;
+    padding: 2rem 2.8rem 3.2rem;
+    max-width: 140rem;
+    width: 100%;
+    margin: 0 auto;
 }
-.sidebar button:hover { background-color: var(--primary-tint); color: var(--primary); }
-.sidebar button.activ { color: var(--primary); background-color: var(--primary-tint); border-left-color: var(--primary); font-weight: 600; }
-
-/* ZONA LUCRU */
-.zona-lucru { padding: 3.2rem; max-width: 120rem; margin: 0 auto; width: 100%; }
-.titlu-pagina { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.4rem; gap: 1rem; }
-.titlu-pagina h1 { font-size: 2.8rem; color: var(--primary); font-weight: 700; letter-spacing: -0.5px; }
+.titlu-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1rem;
+}
+.titlu-pagina h1 {
+    font-size: 2.4rem;
+    color: var(--primary);
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
 .actiuni-pagina { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
 
-/* STATS BAR */
+/* ============================================================
+   STATS BAR (folosit in dropdown-ul de statistici si pe mobile)
+   ============================================================ */
 .performanta-sectiune {
-    background: linear-gradient(to right, var(--bg-card), #0d250d);
-    border-bottom: 1px solid var(--border);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    background: transparent;
+    border-bottom: none;
+    box-shadow: none;
 }
-.stats-wrapper { max-width: 130rem; margin: 0 auto; padding: 2rem 3.2rem; }
-.sectiune-label { font-size: 1.2rem; color: var(--primary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.6rem; font-weight: 700; opacity: 0.8; }
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.stats-wrapper {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 1.4rem 1.8rem;
+}
+.sectiune-label {
+    font-size: 1.15rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+    opacity: 0.85;
+}
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
 .stat-card {
-    background: rgba(197, 160, 48, 0.04); padding: 1.8rem 2.4rem; border-radius: 14px; border: 1px solid var(--border);
-    display: flex; flex-direction: column; gap: 0.4rem; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative; overflow: hidden;
+    background: var(--bg-surface);
+    padding: 1.4rem 1.8rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    transition: border-color var(--t-fast) var(--ease-tactical),
+                background-color var(--t-fast) var(--ease-tactical),
+                transform var(--t-fast) var(--ease-tactical);
+    position: relative;
+    overflow: hidden;
 }
-.stat-card::after {
-    content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
-    background: var(--primary); opacity: 0; transition: opacity 0.3s;
+.stat-card:hover {
+    border-color: var(--border-strong);
+    border-left-color: var(--primary-light);
+    background: var(--primary-tint);
+    transform: translateY(-2px);
 }
-.stat-card:hover { border-color: var(--primary-strong); background: var(--primary-tint2); transform: translateY(-3px); }
-.stat-card:hover::after { opacity: 1; }
-.valoare { font-size: 2.8rem; font-weight: 800; color: var(--text); line-height: 1.1; font-variant-numeric: tabular-nums; }
-.eticheta { font-size: 1.1rem; color: var(--text-grey); text-transform: uppercase; font-weight: 600; letter-spacing: 0.8px; }
+.valoare {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+.eticheta {
+    font-size: 1.1rem;
+    color: var(--text-grey);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.9px;
+}
 
-/* SCROLLBARS */
-::-webkit-scrollbar { width: 8px; height: 8px; }
+/* ============================================================
+   SCROLLBARS (patratice)
+   ============================================================ */
+::-webkit-scrollbar { width: 7px; height: 7px; }
 ::-webkit-scrollbar-track { background: var(--bg-dark); }
-::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: var(--radius-xs); }
 ::-webkit-scrollbar-thumb:hover { background: var(--primary-shade); }
 
-/* TABEL */
+/* ============================================================
+   DROPDOWNURI DE DETALII (<details> global & reutilizabil)
+   ============================================================ */
+.admin-wrapper details {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    transition: border-color var(--t-fast) var(--ease-tactical);
+}
+.admin-wrapper details[open] {
+    border-color: var(--border-strong);
+}
+.admin-wrapper details > summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+}
+.admin-wrapper details > summary::-webkit-details-marker { display: none; }
+.admin-wrapper details[open] > *:not(summary) {
+    animation: dropdownReveal var(--t-base) var(--ease-tactical);
+}
+
+/* ============================================================
+   TABELE (colturi patratice, randuri aerisite, contrast clar)
+   ============================================================ */
 .tabel-container {
-    background: var(--bg-card); border-radius: 12px; border: 1px solid var(--border);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.25); overflow: hidden;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: none;
+    overflow: hidden;
 }
 .table-scroll { overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; }
 table { width: 100%; border-collapse: collapse; min-width: 60rem; }
 th {
-    background-color: rgba(0,0,0,0.25); padding: 1.6rem; text-align: left;
-    font-size: 1.2rem; color: var(--text-grey); text-transform: uppercase;
-    border-bottom: 1px solid var(--border); letter-spacing: 0.5px;
+    background-color: rgba(0, 0, 0, 0.34);
+    padding: 1.2rem 1.4rem;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-grey);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 0.9px;
 }
-td { padding: 1.6rem; font-size: 1.4rem; border-bottom: 1px solid rgba(197, 160, 48, 0.05); color: var(--text); }
+td {
+    padding: 1.25rem 1.4rem;
+    font-size: 1.38rem;
+    border-bottom: 1px solid rgba(197, 160, 48, 0.07);
+    color: var(--text);
+    vertical-align: middle;
+}
+tbody tr {
+    transition: background-color var(--t-fast) ease;
+}
 tr:hover td { background-color: var(--primary-tint); }
 
-/* FORMULARE & MODALE */
+/* ============================================================
+   FORMULARE & MODALE
+   ============================================================ */
 .modal-overlay {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.75); display: flex; align-items: center;
-    justify-content: center; z-index: 1000; padding: 2rem;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(4, 12, 4, 0.82);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 2rem;
 }
-.modal-overlay .login-card { max-height: 88vh; overflow-y: auto; }
+.modal-overlay .login-card {
+    max-height: 88vh;
+    overflow-y: auto;
+    animation: modalPop var(--t-base) var(--ease-tactical);
+}
 
 .login-card {
     background: var(--bg-card) !important;
-    padding: 4rem; border-radius: 16px;
-    width: 100%; box-shadow: 0 2.4rem 4.8rem rgba(0,0,0,0.6);
-    z-index: 1001; border: 1px solid var(--border-strong);
+    padding: 3.2rem;
+    border-radius: var(--radius-md);
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    z-index: 1001;
+    border: 1px solid var(--border-strong);
+    border-top: 3px solid var(--primary);
 }
-.login-card h2 { font-size: 2.4rem; color: var(--primary); margin-bottom: 2.4rem; font-weight: 700; }
+.login-card h2 {
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
 
-.camp { margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.8rem; }
-.camp label { font-size: 1.4rem; font-weight: 600; color: var(--text-grey); letter-spacing: 0.3px; }
-.camp input, .camp select, .camp textarea {
-    width: 100%; padding: 1.2rem; font-size: 1.6rem; font-family: inherit;
-    border: 1px solid var(--border); border-radius: 9px; transition: all 0.3s;
-    background: rgba(0,0,0,0.3); color: var(--text);
+.camp { margin-bottom: 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.camp label {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-grey);
+    letter-spacing: 0.4px;
 }
-.camp input::placeholder, .camp textarea::placeholder { color: var(--text-grey); }
+.camp input, .camp select, .camp textarea {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    font-size: 1.45rem;
+    font-family: inherit;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease, background-color var(--t-fast) ease;
+    background: rgba(0, 0, 0, 0.34);
+    color: var(--text);
+}
+.camp input::placeholder, .camp textarea::placeholder { color: var(--text-muted); }
 .camp select option { background: var(--bg-card); color: var(--text); }
 .camp input:focus, .camp select:focus, .camp textarea:focus {
-    outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(197, 160, 48, 0.12);
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 0 2px rgba(197, 160, 48, 0.16);
 }
 
-/* Grid 2 coloane in modale */
-.form-row-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+.form-row-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
 
-/* BUTOANE */
+/* ============================================================
+   BUTOANE (patratice, feedback tactil)
+   ============================================================ */
 .buton-primar {
-    background-color: var(--primary); color: var(--bg-dark); border: none; border-radius: 9px;
-    padding: 1.2rem 2.4rem; font-size: 1.6rem; font-weight: 700; cursor: pointer;
-    transition: all 0.25s; font-family: inherit;
+    background-color: var(--primary);
+    color: var(--bg-dark);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-sm);
+    padding: 0.95rem 2rem;
+    font-size: 1.45rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--t-fast) ease,
+                transform var(--t-fast) var(--ease-tactical),
+                box-shadow var(--t-fast) ease;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
 }
-.buton-primar:hover { background-color: var(--primary-light); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(197, 160, 48, 0.3); }
+.buton-primar:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary-light);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(197, 160, 48, 0.24);
+}
+.buton-primar:active { transform: scale(0.985); }
 .buton-primar:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
 
 .buton-iesire {
-    background: transparent; border: 1px solid var(--border-strong); color: var(--text-grey);
-    padding: 0.8rem 1.6rem; border-radius: 9px; font-weight: 600; cursor: pointer;
-    transition: all 0.2s; font-family: inherit; font-size: 1.4rem;
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-grey);
+    padding: 0.75rem 1.4rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--t-fast) ease, color var(--t-fast) ease, background-color var(--t-fast) ease;
+    font-family: inherit;
+    font-size: 1.35rem;
 }
-.buton-iesire:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-tint); }
+.buton-iesire:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-tint);
+}
 
 .btn-icon {
-    border: 1px solid var(--border); background: transparent; padding: 0.8rem;
-    border-radius: 8px; cursor: pointer; transition: all 0.2s; font-family: inherit; color: var(--text-grey);
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.7rem 0.85rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color var(--t-fast) ease, color var(--t-fast) ease, background-color var(--t-fast) ease, transform var(--t-fast) ease;
+    font-family: inherit;
+    color: var(--text-grey);
 }
-.btn-icon:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-tint); transform: translateY(-2px); }
-.btn-sterge { color: var(--danger); border-color: rgba(224, 49, 49, 0.25); }
-.btn-sterge:hover { background-color: var(--danger-tint); border-color: var(--danger); color: var(--danger); transform: none; }
+.btn-icon:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-tint);
+    transform: translateY(-1px);
+}
+.btn-icon:active { transform: scale(0.96); }
+.btn-sterge { color: var(--danger); border-color: rgba(224, 49, 49, 0.28); }
+.btn-sterge:hover {
+    background-color: var(--danger-tint);
+    border-color: var(--danger);
+    color: var(--danger);
+    transform: none;
+}
 
-/* BADGES */
-.badge-status { padding: 0.4rem 1rem; border-radius: 100px; font-size: 1.1rem; font-weight: 600; text-transform: uppercase; }
-.badge-status.status-active   { background: var(--success-tint); color: var(--success); }
-.badge-status.status-finished { background: rgba(240, 237, 230, 0.07); color: var(--text-grey); }
-.badge-status.status-nou      { background: rgba(197, 160, 48, 0.15); color: var(--primary-light); }
-.badge-status.status-pending  { background: rgba(111, 169, 196, 0.15); color: var(--accent-blue); }
-.badge-status.status-confirmat { background: var(--success-tint); color: var(--success); }
-.badge-status.status-admin    { background: rgba(197, 160, 48, 0.15); color: var(--primary); }
-.badge-status.status-user     { background: rgba(111, 169, 196, 0.15); color: var(--accent-blue); }
+/* ============================================================
+   BADGES (tag-uri patratice tactice)
+   ============================================================ */
+.badge-status {
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--radius-xs);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+}
+.badge-status.status-active    { background: var(--success-tint); color: var(--success); border-color: rgba(81, 207, 102, 0.28); }
+.badge-status.status-finished  { background: rgba(240, 237, 230, 0.06); color: var(--text-grey); border-color: rgba(240, 237, 230, 0.14); }
+.badge-status.status-nou       { background: rgba(197, 160, 48, 0.14); color: var(--primary-light); border-color: rgba(197, 160, 48, 0.3); }
+.badge-status.status-pending   { background: rgba(111, 169, 196, 0.14); color: var(--accent-blue); border-color: rgba(111, 169, 196, 0.3); }
+.badge-status.status-confirmat { background: var(--success-tint); color: var(--success); border-color: rgba(81, 207, 102, 0.28); }
+.badge-status.status-admin     { background: rgba(197, 160, 48, 0.14); color: var(--primary); border-color: rgba(197, 160, 48, 0.32); }
+.badge-status.status-user      { background: rgba(111, 169, 196, 0.14); color: var(--accent-blue); border-color: rgba(111, 169, 196, 0.3); }
 
-/* GALERIE */
-.galerie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 2rem; }
+/* ============================================================
+   GALERIE
+   ============================================================ */
+.galerie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1.6rem; }
 .foto-card {
-    background: var(--bg-card); border-radius: 12px; overflow: hidden;
-    border: 1px solid var(--border); transition: all 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: border-color var(--t-fast) ease, transform var(--t-base) var(--ease-tactical);
+    box-shadow: none;
 }
-.foto-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.35); border-color: var(--primary); }
-.foto-img { width: 100%; height: 16rem; object-fit: cover; }
-.foto-info { padding: 1.2rem; display: flex; justify-content: space-between; align-items: center; }
+.foto-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+}
+.foto-img { width: 100%; height: 16rem; object-fit: cover; display: block; }
+.foto-info { padding: 1rem 1.2rem; display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; }
 .foto-label { font-size: 1.3rem; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.foto-actions { display: flex; gap: 0.6rem; }
+.foto-actions { display: flex; gap: 0.5rem; }
 .btn-sterge-foto {
-    background: var(--danger-tint); color: var(--danger); border: 1px solid rgba(224, 49, 49, 0.3);
-    padding: 0.8rem; border-radius: 6px; font-weight: 600; cursor: pointer;
-    width: 100%; transition: all 0.2s; font-family: inherit; font-size: 1.3rem;
+    background: var(--danger-tint);
+    color: var(--danger);
+    border: 1px solid rgba(224, 49, 49, 0.3);
+    padding: 0.75rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: all var(--t-fast) ease;
+    font-family: inherit;
+    font-size: 1.3rem;
 }
 .btn-sterge-foto:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
 .btn-adauga-foto {
-    border: 2px dashed var(--border-strong); background: var(--primary-tint);
-    min-height: 22rem; display: flex; flex-direction: column; align-items: center;
-    justify-content: center; gap: 1rem; color: var(--primary); cursor: pointer;
-    border-radius: 12px; transition: all 0.3s;
+    border: 1px dashed var(--border-strong);
+    background: var(--primary-tint);
+    min-height: 22rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--primary);
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: all var(--t-fast) ease;
 }
 .btn-adauga-foto:hover { border-color: var(--primary); background: var(--primary-tint2); }
-.btn-adauga-foto span { font-size: 4rem; line-height: 1; }
+.btn-adauga-foto span { font-size: 3.6rem; line-height: 1; }
 
 /* ECHIPAMENT */
 .eq-parent-header { display: flex; justify-content: space-between; align-items: center; }
-.eq-parent-info { display: flex; align-items: center; gap: 2rem; }
-.eq-parent-actions { display: flex; gap: 1rem; align-items: center; }
+.eq-parent-info { display: flex; align-items: center; gap: 1.6rem; }
+.eq-parent-actions { display: flex; gap: 0.8rem; align-items: center; }
+
+/* ============================================================
+   ARMONIZARE GLOBALA FARA MODIFICAREA COMPONENTELOR
+   Normalizeaza colturile patratice (2px–4px) si suprafetele
+   aerisite in toate sectiunile aplicatiei.
+   ============================================================ */
+
+/* Containere, carduri, panouri si modale -> 4px */
+body .admin-wrapper .stats-wrapper,
+body .admin-wrapper .stat-card,
+body .admin-wrapper .tabel-container,
+body .admin-wrapper .notif-table-container,
+body .admin-wrapper .srv-table-container,
+body .admin-wrapper .orders-table-container,
+body .admin-wrapper .shop-table-container,
+body .admin-wrapper .users-table-container,
+body .admin-wrapper .backup-card,
+body .admin-wrapper .pane-card,
+body .admin-wrapper .preview-card-sticky,
+body .admin-wrapper .preview-sticky-box,
+body .admin-wrapper .eq-parent-section,
+body .admin-wrapper .eq-sub-card,
+body .admin-wrapper .site-card,
+body .admin-wrapper .onboarding-section,
+body .admin-wrapper .onboarding-img-card,
+body .admin-wrapper .card,
+body .admin-wrapper .members li,
+body .admin-wrapper .grup-eveniment,
+body .admin-wrapper .pozitie-col,
+body .admin-wrapper .events-toolbar,
+body .admin-wrapper .subscribers-toolbar,
+body .admin-wrapper .filtre-bara,
+body .admin-wrapper .events-empty-state,
+body .admin-wrapper .empty-state-global,
+body .admin-wrapper .empty-state,
+body .admin-wrapper .info-grid,
+body .admin-wrapper .total-bara,
+body .admin-wrapper .sectiune-form,
+body .admin-wrapper .rand-optiuni,
+body .admin-wrapper .rand-repetare,
+body .admin-wrapper .cod-privat,
+body .admin-wrapper .positions-preview-box,
+body .admin-wrapper .checklist-builder,
+body .admin-wrapper .ticket-builder-box,
+body .admin-wrapper .info-anonimi,
+body .admin-wrapper .info-booking,
+body .admin-wrapper .avertisment-pozitii,
+body .admin-wrapper .alerta,
+body .admin-wrapper .graph-inspector,
+body .admin-wrapper .g-stat-card,
+body .admin-wrapper .algorithm-rule-box,
+body .admin-wrapper .adj-table-wrap,
+body .admin-wrapper .scheduler-container,
+body .admin-wrapper .timeline-card,
+body .admin-wrapper .stat-mini-card,
+body .admin-wrapper .article-preview-hud,
+body .admin-wrapper .upload-zone,
+body .admin-wrapper .cover-preview,
+body .admin-wrapper .zona-crop,
+body .admin-wrapper .foto-card,
+body .admin-wrapper .foto-card-prod,
+body .admin-wrapper .btn-adauga-foto,
+body .admin-wrapper .login-card,
+body .admin-wrapper .modal-article-live,
+body .admin-wrapper .modal-eveniment-live,
+body .admin-wrapper .dtp-panel,
+body .admin-wrapper .mobile-card,
+body .admin-wrapper .order-mobile-card,
+body .admin-wrapper .service-mobile-card,
+body .admin-wrapper .partner-mobile-card,
+body .admin-wrapper .product-mobile-card,
+body .admin-wrapper .user-mobile-card,
+body .admin-wrapper .anon-mobile-card,
+body .admin-wrapper .notif-mobile-card,
+body .admin-wrapper .sub-mobile-card,
+body .admin-wrapper .sub-mobile-empty,
+body .admin-wrapper .eq-mobile-sub-card,
+body .admin-wrapper .order-details,
+body .confirm-card,
+body .toast {
+    border-radius: var(--radius-md) !important;
+}
+
+/* Eliminam umbrele grele de pe carduri/tabele interne pentru un UI mai usor */
+body .admin-wrapper .stats-wrapper,
+body .admin-wrapper .notif-table-container,
+body .admin-wrapper .srv-table-container,
+body .admin-wrapper .orders-table-container,
+body .admin-wrapper .shop-table-container,
+body .admin-wrapper .users-table-container,
+body .admin-wrapper .eq-parent-section,
+body .admin-wrapper .site-card,
+body .admin-wrapper .backup-card,
+body .admin-wrapper .pane-card {
+    box-shadow: none !important;
+}
+
+/* Taburi, campuri, butoane si miniaturi -> 3px */
+body .admin-wrapper .tabs,
+body .admin-wrapper .tabs-intern,
+body .admin-wrapper .tabs-intern-servicii,
+body .admin-wrapper .tabs-intern-notif,
+body .admin-wrapper .email-subtabs,
+body .admin-wrapper .view-toggle,
+body .admin-wrapper .mobile-tabs-switch,
+body .admin-wrapper .hud-view-modes,
+body .admin-wrapper .tab-item,
+body .admin-wrapper .tab-item-orders,
+body .admin-wrapper .tab-item-srv,
+body .admin-wrapper .tab-item-notif,
+body .admin-wrapper .subtab-btn,
+body .admin-wrapper .m-tab-btn,
+body .admin-wrapper .hud-mode-btn,
+body .admin-wrapper .toggle-btn,
+body .admin-wrapper .buton-primar,
+body .admin-wrapper .buton-iesire,
+body .admin-wrapper .btn,
+body .admin-wrapper .btn-primary,
+body .admin-wrapper .btn-secondary,
+body .admin-wrapper .btn-ghost,
+body .admin-wrapper .btn-icon,
+body .admin-wrapper .btn-action,
+body .admin-wrapper .btn-backup,
+body .admin-wrapper .btn-cancel,
+body .admin-wrapper .btn-submit,
+body .admin-wrapper .btn-close,
+body .admin-wrapper .btn-inchide,
+body .admin-wrapper .btn-clear-photo,
+body .admin-wrapper .btn-adauga,
+body .admin-wrapper .btn-add-photos,
+body .admin-wrapper .btn-new-empty,
+body .admin-wrapper .btn-pag,
+body .admin-wrapper .btn-nr,
+body .admin-wrapper .btn-scoate,
+body .admin-wrapper .btn-delete,
+body .admin-wrapper .btn-sterge-foto,
+body .admin-wrapper .buton-copiere,
+body .admin-wrapper .dtp-trigger,
+body .admin-wrapper .dtp-nav-btn,
+body .admin-wrapper .dtp-day,
+body .admin-wrapper .dtp-preset,
+body .admin-wrapper .dtp-apply,
+body .admin-wrapper .dtp-time-input,
+body .admin-wrapper .search-box input,
+body .admin-wrapper .search-wrapper input,
+body .admin-wrapper .search-util input,
+body .admin-wrapper .subscribers-search input,
+body .admin-wrapper .subscribers-add-box input,
+body .admin-wrapper .per-pagina select,
+body .admin-wrapper .cautare-box,
+body .admin-wrapper .select-group select,
+body .admin-wrapper .form-group input,
+body .admin-wrapper .form-group select,
+body .admin-wrapper .form-group textarea,
+body .admin-wrapper .pw-field input,
+body .admin-wrapper .textarea-descriere,
+body .admin-wrapper .textarea-notif,
+body .admin-wrapper .camp input,
+body .admin-wrapper .camp select,
+body .admin-wrapper .camp textarea,
+body .admin-wrapper .input-with-prefix,
+body .admin-wrapper .editor-wrapper,
+body .admin-wrapper .markdown-preview,
+body .admin-wrapper .table-thumb,
+body .admin-wrapper .srv-img-thumb,
+body .admin-wrapper .prod-img-thumb,
+body .admin-wrapper .eq-parent-img,
+body .admin-wrapper .eq-sub-img,
+body .admin-wrapper .item-img,
+body .admin-wrapper fieldset,
+body .admin-wrapper .area,
+body .admin-wrapper .modal-tabs,
+body .btn-confirm {
+    border-radius: var(--radius-sm) !important;
+}
+
+/* Badge-uri, tag-uri si pastile -> 2px patratice */
+body .admin-wrapper .badge-status,
+body .admin-wrapper .badge-livrare,
+body .admin-wrapper .badge-tip,
+body .admin-wrapper .badge-count,
+body .admin-wrapper .badge-cat,
+body .admin-wrapper .badge-status-btn,
+body .admin-wrapper .badge-source,
+body .admin-wrapper .count-bubble,
+body .admin-wrapper .tab-badge,
+body .admin-wrapper .pozitie-badge,
+body .admin-wrapper .filter-pill,
+body .admin-wrapper .pill-btn,
+body .admin-wrapper .pos-pill,
+body .admin-wrapper .chip,
+body .admin-wrapper .participant-chip,
+body .admin-wrapper .live-indicator-badge,
+body .admin-wrapper .degree-badge,
+body .admin-wrapper .preview-badge,
+body .admin-wrapper .preview-chip,
+body .admin-wrapper .stock-badge,
+body .admin-wrapper .eroare-mesaj,
+body .admin-wrapper .drop-hint {
+    border-radius: var(--radius-xs) !important;
+}
+
+/* Tranzitii fine pe modalele componentelor interne */
+body .admin-wrapper .modal-article-live,
+body .admin-wrapper .modal-eveniment-live,
+body .confirm-card {
+    animation: modalPop var(--t-base) var(--ease-tactical);
+}
 
 /* ============================================================
    RESPONSIVE
    ============================================================ */
-
 @media (max-width: 1100px) {
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    .zona-lucru { padding: 2.4rem; }
-    .stats-wrapper { padding: 1.4rem 2.4rem; }
+    .zona-lucru { padding: 1.8rem 2rem 2.8rem; }
+    .stats-wrapper { padding: 1.2rem 1.4rem; }
 }
 
 @media (max-width: 800px) {
-    .layout-continut { grid-template-columns: 1fr; }
-
-    .sidebar {
-        position: sticky; top: 4.8rem; z-index: 90;
-        padding: 0.4rem; border-right: none;
-        border-bottom: 1px solid var(--border);
-        overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
-    }
-    .sidebar::-webkit-scrollbar { display: none; }
-    .sidebar nav { flex-direction: row; gap: 0.2rem; width: max-content; padding: 0.2rem 0; }
-    .sidebar button {
-        padding: 0.9rem 1.4rem; border-left: none;
-        border-bottom: 3px solid transparent; font-size: 1.3rem;
-        border-radius: 8px; white-space: nowrap;
-    }
-    .sidebar button.activ { border-bottom-color: var(--primary); background: var(--primary-tint); border-left-color: transparent; }
-
-    .zona-lucru { padding: 1.6rem; }
-    .titlu-pagina { flex-wrap: wrap; gap: 1.2rem; margin-bottom: 1.6rem; }
-    .stats-wrapper { padding: 1.2rem 1.6rem; }
-    .login-card { padding: 2.8rem 2.4rem; }
-    .eq-parent-header { flex-wrap: wrap; gap: 1.2rem; align-items: flex-start; padding: 1.6rem !important; }
+    .zona-lucru { padding: 1.4rem 1.6rem 2.4rem; }
+    .titlu-pagina { flex-wrap: wrap; gap: 1rem; margin-bottom: 1.6rem; }
+    .login-card { padding: 2.4rem 2rem; }
+    .eq-parent-header { flex-wrap: wrap; gap: 1rem; align-items: flex-start; padding: 1.4rem !important; }
     .eq-parent-actions { width: 100%; justify-content: flex-end; }
-    td, th { padding: 1.2rem 1rem; font-size: 1.3rem; }
+    td, th { padding: 1rem; font-size: 1.3rem; }
 }
 
 @media (max-width: 600px) {
-    .admin-header { padding: 1rem 1.4rem; }
+    .header-continut { padding: 0 1.2rem; }
     .user-email { display: none; }
-    .logo-text { font-size: 1.6rem; }
+    .logo-text { font-size: 1.5rem; }
 
     .zona-lucru { padding: 1.2rem; }
     .titlu-pagina h1 { font-size: 2rem; width: 100%; }
@@ -267,10 +742,10 @@ tr:hover td { background-color: var(--primary-tint); }
     .actiuni-pagina .buton-primar { font-size: 1.3rem !important; padding: 0.8rem 1.2rem !important; }
 
     .stats-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem; }
-    .stats-wrapper { padding: 1.2rem; }
-    .stat-card { padding: 1.4rem 1.2rem; }
+    .stats-wrapper { padding: 1rem; }
+    .stat-card { padding: 1.2rem; }
     .valoare { font-size: 2rem; }
-    .eticheta { font-size: 0.9rem; }
+    .eticheta { font-size: 0.95rem; }
     .sectiune-label { font-size: 1rem; }
 
     .login-card { padding: 2rem 1.6rem; }
@@ -279,7 +754,7 @@ tr:hover td { background-color: var(--primary-tint); }
     .modal-overlay .login-card { max-height: 92vh; }
 
     .camp label { font-size: 1.3rem; }
-    .camp input, .camp select, .camp textarea { font-size: 1.4rem; padding: 1rem; }
+    .camp input, .camp select, .camp textarea { font-size: 1.4rem; padding: 0.95rem 1rem; }
     .form-row-2col { grid-template-columns: 1fr; gap: 0; }
 
     .eq-parent-info { flex-wrap: wrap; }
@@ -292,25 +767,21 @@ tr:hover td { background-color: var(--primary-tint); }
     .galerie-grid { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
     .foto-img { height: 12rem; }
     .btn-adauga-foto { min-height: 16rem; }
-    .buton-primar { font-size: 1.4rem; padding: 1rem 1.8rem; }
+    .buton-primar { font-size: 1.4rem; padding: 0.95rem 1.6rem; }
 }
 
 @media (max-width: 420px) {
     html { font-size: 57%; }
     .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
-    .stats-wrapper { padding: 1rem; }
-    .sidebar button { font-size: 1.2rem; padding: 0.7rem 0.9rem; }
+    .stats-wrapper { padding: 0.8rem; }
     .login-card { padding: 1.6rem 1.2rem; }
     .modal-overlay { padding: 0.6rem; }
     .login-card h2 { font-size: 1.8rem; }
     .eq-parent-info img { height: 4.5rem !important; width: 4.5rem !important; }
 }
 
-
 /* ============================================================
-   TEMA SITE-ULUI: aceeasi tipografie ca pe taberehtcmx.ro
-   Oswald (uppercase, spatiat) pentru titluri, navigare, butoane si
-   etichete; Roboto pentru text. Culorile erau deja aliniate.
+   TIPOGRAFIE HTCMX (Oswald heading/controls + Roboto body)
    ============================================================ */
 h1, h2, h3, h4,
 .logo-text, .badge-admin, .eticheta, .sectiune-label,
@@ -318,10 +789,9 @@ h1, h2, h3, h4,
     font-family: var(--font-heading);
 }
 
-.titlu-pagina h1, .login-card h2 { text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; }
+.titlu-pagina h1, .login-card h2 { text-transform: uppercase; letter-spacing: 1.4px; font-weight: 600; }
 .logo-text { letter-spacing: 2px; }
 
-.admin-wrapper .sidebar button,
 .mobile-nav button,
 .drawer-nav button,
 .buton-primar,
@@ -334,3 +804,12 @@ button[class*="subtab"] {
 }
 
 .valoare { font-family: var(--font-heading); letter-spacing: 0.5px; }
+
+/* Respecta prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
