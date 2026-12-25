@@ -278,36 +278,6 @@
 		}
 	}
 
-	function convertesteInEveniment(booking: Booking) {
-		// Preferam legatura stabila pe service_id; cadem pe match dupa titlu doar
-		// pentru cererile vechi (dinainte de coloana service_id) care nu-l au.
-		const srv = (booking.service_id && servicii.find(s => s.id === booking.service_id))
-			|| servicii.find(s => s.title === booking.activity_title);
-
-		const isPrivate = booking.is_private && !!booking.private_code;
-		evenimentCurent = {
-			title: `${booking.activity_title} — ${booking.nume_client}`,
-			type: isPrivate ? 'Privat' : 'Milsim',
-			description: srv?.description || `Creat din rezervarea nr. ${booking.id.slice(0, 8)}.`,
-			date: booking.preferred_date || new Date().toISOString().slice(0, 10),
-			start_time: booking.preferred_time || '10:00',
-			duration: srv?.duration || '6 ore',
-			capacity: srv?.capacity || '',
-			location: 'Baza HTCMX Airsoft',
-			price: srv?.price || 0,
-			currency: 'RON', status: 'active',
-			// Daca cererea e privata, evenimentul devine privat cu codul din cerere
-			is_public: !isPrivate,
-			event_code: isPrivate ? (booking.private_code ?? '') : '',
-			max_participants: Number(srv?.capacity?.split('-')?.[1]) || 30,
-			positions: srv?.positions || [],
-			image_url: srv?.image_url || '',
-			gallery: srv?.gallery || [],
-			origin_booking_id: booking.id
-		};
-		editMode = false;
-		showEvModal = true;
-	}
 
 	function onFileSelected(e: Event, context: string) {
 		const target = e.target as HTMLInputElement;
@@ -395,7 +365,6 @@
 			cereri={rezervari.filter(r => r.status === 'nou' || !r.status)}
 			{evenimente}
 			onRepartizare={deschideRepartizare}
-			onConverteste={convertesteInEveniment}
 			onRespinge={respingeBooking}
 			onDelete={stergeBooking}
 		/>

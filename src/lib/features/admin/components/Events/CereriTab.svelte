@@ -1,11 +1,10 @@
 <script lang="ts">
 	import type { Booking, EventRow } from '$lib/types';
 
-	let { cereri, evenimente, onRepartizare, onConverteste, onRespinge, onDelete }: {
+	let { cereri, evenimente, onRepartizare, onRespinge, onDelete }: {
 		cereri: Booking[];
 		evenimente: EventRow[];
 		onRepartizare: (booking: Booking) => void;
-		onConverteste: (booking: Booking) => void;
 		onRespinge: (id: string) => void;
 		onDelete: (id: string) => void;
 	} = $props();
@@ -60,10 +59,6 @@
 										{#if r.event_id}
 											<button class="btn-icon btn-repartizare" onclick={() => onRepartizare(r)} title="Repartizează poziție">
 												<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-											</button>
-										{:else}
-											<button class="btn-icon btn-converteste" onclick={() => onConverteste(r)} title="Convertește în Eveniment">
-												<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
 											</button>
 										{/if}
 										<button class="btn-icon btn-respinge" onclick={() => onRespinge(r.id)} title="Respinge (anulează)">

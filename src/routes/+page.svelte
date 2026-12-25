@@ -23,6 +23,7 @@
 	import GalleryManager from '$lib/features/admin/components/GalleryManager.svelte';
 	import BlogManager from '$lib/features/admin/components/Blog/BlogManager.svelte';
 	import EmailManager from '$lib/features/admin/components/Email/EmailManager.svelte';
+	import MetricsManager from '$lib/features/admin/components/Metrics/MetricsManager.svelte';
 
 	type NavItem = {
 		id: string;
@@ -43,6 +44,7 @@
 			label: 'Operațional',
 			items: [
 				{ id: 'evenimente', label: 'Evenimente', keywords: 'evenimente tabere rezervari cereri participanti' },
+				{ id: 'metrici', label: 'Metrici Website', shortLabel: 'Metrici', keywords: 'metrici trafic ga4 analytics search console whatsapp vizitatori' },
 				{ id: 'comenzi', label: 'Comenzi', keywords: 'comenzi shop vanzari clienti status' },
 				{ id: 'utilizatori', label: 'Utilizatori', keywords: 'utilizatori conturi profile membri' }
 			]
@@ -813,7 +815,9 @@
 								refreshEvents={() => adminState.refreshEvents()}
 								refreshBookings={() => adminState.refreshBookings()}
 							/>
-						{:else if adminState.sectiuneActiva === 'echipament'}
+						{:else if adminState.sectiuneActiva === 'metrici'}
+			<MetricsManager />
+		{:else if adminState.sectiuneActiva === 'echipament'}
 							<EquipmentManager bind:echipament={adminState.echipament} refreshEquipment={() => adminState.refreshAll()} />
 						{:else if adminState.sectiuneActiva === 'produse'}
 							<ShopManager bind:produse={adminState.produse} refreshProducts={() => adminState.refreshAll()} />
