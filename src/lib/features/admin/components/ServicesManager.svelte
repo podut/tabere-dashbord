@@ -44,7 +44,7 @@
 		tag: '', price: 0, price_label: '', duration: '4-6 ore',
 		age_target: '', capacity: '', category: 'General',
 		image_url: '', gallery: [] as string[], includes: [] as string[],
-		positions: [] as string[], active: true, order: 0
+		positions: [] as string[], whatsapp_message: '', active: true, order: 0
 	});
 
 	let serviciuCurent = $state<any>(serviciuGol());
@@ -63,7 +63,7 @@
 	function deschideServiciu(s: any = null) {
 		editMode = !!s;
 		serviciuCurent = s
-			? { ...s, gallery: [...(s.gallery ?? [])], includes: [...(s.includes ?? [])], positions: [...(s.positions ?? [])] }
+			? { ...s, gallery: [...(s.gallery ?? [])], includes: [...(s.includes ?? [])], positions: [...(s.positions ?? [])], whatsapp_message: s.whatsapp_message ?? '' }
 			: serviciuGol();
 		inputIncludes = '';
 		inputPositions = '';
@@ -167,10 +167,11 @@
 	async function salveazaServiciu(e: SubmitEvent) {
 		e.preventDefault();
 		const payload = { ...serviciuCurent };
-		if (editMode) delete payload.id;
+		if (editMode || !payload.id) delete payload.id;
+		payload.whatsapp_message = payload.whatsapp_message?.trim() ? payload.whatsapp_message.trim() : null;
 		const { error } = editMode
 			? await supabase.from('services').update(payload).eq('id', serviciuCurent.id)
-			: await supabase.from('services').insert([serviciuCurent]);
+			: await supabase.from('services').insert([payload]);
 		if (!error) { showServModal = false; await refreshServices(); showToast('success', 'Serviciu salvat.'); }
 		else showToast('error', error.message);
 	}

@@ -31,6 +31,14 @@
 		includes: service.includes || []
 	});
 
+	// Mesajul WhatsApp final, exact cum il primeste vizitatorul pe site
+	const mesajWhatsAppFinal = $derived(
+		(service.whatsapp_message?.trim()
+			? service.whatsapp_message.trim()
+			: 'Bună ziua! Sunt interesat de {serviciu}, am văzut pe taberehtcmx.ro. Îmi puteți da mai multe detalii?'
+		).split('{serviciu}').join(service.title || 'Titlu Serviciu')
+	);
+
 	// Comutator mobil intre formular si previzualizare
 	let tabMobil = $state<'form' | 'preview'>('form');
 </script>
@@ -241,6 +249,20 @@
 				</div>
 			</div>
 
+			<!-- Secțiunea 6: Mesaj WhatsApp -->
+			<div class="sectiune-form">
+				<div class="sectiune-titlu">Mesaj WhatsApp</div>
+				<div class="camp">
+					<label>Mesajul trimis de butonul „Scrie pe WhatsApp” <span class="hint">(gol = mesajul implicit)</span></label>
+					<textarea bind:value={service.whatsapp_message} rows="3" maxlength="1000" placeholder="Bună ziua! Sunt interesat de {'{serviciu}'}, am văzut pe taberehtcmx.ro. Îmi puteți da mai multe detalii?"></textarea>
+					<span class="hint">Scrie {'{serviciu}'} unde vrei să apară automat numele serviciului. Se salvează per serviciu, la creare și la editare.</span>
+				</div>
+				<div class="wa-preview">
+					<span class="wa-preview-titlu">Așa ajunge mesajul pe WhatsApp:</span>
+					<p>{mesajWhatsAppFinal}</p>
+				</div>
+			</div>
+
 			<div style="display:flex; gap:1.2rem; margin-top:2.4rem;">
 				<button type="button" class="buton-iesire" style="flex:1" onclick={onClose}>Anulează</button>
 				<button type="submit" class="buton-primar" style="flex:2">Salvează Serviciu</button>
@@ -375,6 +397,9 @@
 		border-radius: 10px; padding: 1rem 1.2rem; font-size: 1.2rem; color: #ff8787; line-height: 1.5;
 	}
 	.preview-hint-note { font-size: 1.2rem; color: var(--text-grey); line-height: 1.5; font-style: italic; }
+	.wa-preview { margin-top: 1.2rem; background: rgba(37, 211, 102, 0.08); border: 1px solid rgba(37, 211, 102, 0.35); border-radius: 12px; padding: 1.2rem 1.4rem; }
+	.wa-preview-titlu { font-size: 1.15rem; font-weight: 700; color: #25d366; text-transform: uppercase; letter-spacing: 0.5px; }
+	.wa-preview p { margin: 0.6rem 0 0; font-size: 1.35rem; line-height: 1.55; color: var(--text-light, #f0ede6); white-space: pre-wrap; word-break: break-word; }
 	.sectiune-form { border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin-bottom: 2.4rem; background: var(--bg-dark); }
 	.sectiune-titlu { font-size: 1.2rem; font-weight: 800; color: var(--primary); margin-bottom: 1.6rem; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.9; }
 	.form-row-3col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.6rem; }

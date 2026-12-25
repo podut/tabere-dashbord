@@ -655,6 +655,7 @@ export type Database = {
           tag: string | null
           title: string
           user_id: string | null
+          whatsapp_message: string | null
         }
         Insert: {
           active?: boolean
@@ -677,6 +678,7 @@ export type Database = {
           tag?: string | null
           title: string
           user_id?: string | null
+          whatsapp_message?: string | null
         }
         Update: {
           active?: boolean
@@ -699,6 +701,7 @@ export type Database = {
           tag?: string | null
           title?: string
           user_id?: string | null
+          whatsapp_message?: string | null
         }
         Relationships: []
       }
